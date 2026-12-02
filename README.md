@@ -19,9 +19,113 @@ half_add_sub_tb.v	Stimulus and VCD generation
 
 ### Verilog Program
 ```
+//gedithalf_add_sub.v
+
+ modulehalf_adder(
+
+   input wireA,
+
+   input wireB,
+
+   outputwireSum,
+
+   outputwireCarry
+
+ );
+
+   assignSum =A^B; //XOR
+
+   assignCarry=A&B; //AND
+
+endmodule
+
+modulehalf_subtractor(
+
+   input wireA,
+
+   input wireB,
+
+   outputwireDiff,
+
+   outputwireBorrow
+
+ );
+
+   assignDiff =A^B; //XOR
+
+   assignBorrow=(~A)&B; //A'.B
+
+ endmodule
 ```
 ### Testbench Program
+//gedittb3.v
 
+moduletb3;
+
+  regA,B; 
+  
+  wireSum,Carry;
+  
+  wireDiff,Borrow;
+  
+  
+  //InstantiatetheHalfAdder
+  
+  half_adderha_uut( 
+  
+    .A(A),
+    
+    .B(B), 
+    
+    .Sum(Sum),
+    
+    .Carry(Carry)
+    
+ );
+    
+ //InstantiatetheHalfSubtractor 
+    
+ half_subtractorhs_uut( 
+    
+   .A(A),
+      
+   .B(B),
+      
+   .Diff(Diff),
+      
+   .Borrow(Borrow) 
+      
+);
+
+initialbegin
+
+  //----VCDdumpsetup----
+  
+  $dumpfile("half_add_sub.vcd"); //nameoftheVCDfiletobegenerated 
+  
+  $dumpvars(0,tb3); //dumpallsignalsinthistestbenchhierarchy
+  
+  
+  //----Applyall4inputcombinations----
+  
+  $monitor("Time=%0tA=%bB=%b|Sum=%bCarry=%b|Diff=%bBorrow=%b",
+  
+      $time,A,B,Sum,Carry,Diff,Borrow); 
+      
+  A=0;B=0;#10;
+  
+  A=0;B=1;#10;
+  
+  A=1;B=0;#10;
+  
+  A=1;B=1;#10;
+  
+  
+  #10$finish;
+  
+ end 
+
+endmodule
 
 ### Truth Table
 
@@ -84,6 +188,10 @@ The Half Adder and Half Subtractor were realized using Verilog HDL:
 The design was compiled and simulated using Synopsys VCS, and the functionality was verified using DVE waveform analysis, matching the expected truth table.
 
 ### Output
+
+<img width="1600" height="900" alt="WhatsApp Image 2026-12-03 at 12 37 00 AM" src="https://github.com/user-attachments/assets/e7c66c90-0add-43da-8242-7fcfceb72c2f" />
+
+<img width="1600" height="900" alt="WhatsApp Image 2026-12-03 at 12 37 03 AM" src="https://github.com/user-attachments/assets/ff8fa912-594a-4cfe-b822-769ab4956efa" />
 
 
 ### Viva-Voce Questions
