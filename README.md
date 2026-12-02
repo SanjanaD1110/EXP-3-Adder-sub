@@ -62,11 +62,11 @@ modulehalf_subtractor(
 
 moduletb3;
 
-  regA,B; 
+   regA,B; 
   
-  wireSum,Carry;
+   wireSum,Carry;
   
-  wireDiff,Borrow;
+   wireDiff,Borrow;
   
   
   //InstantiatetheHalfAdder
